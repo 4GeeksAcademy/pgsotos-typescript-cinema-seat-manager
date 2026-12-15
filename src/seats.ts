@@ -7,11 +7,11 @@ const AVAILABLE = 0;
 const OCCUPIED = 1;
 
 /** Builds an empty room: ROWS x COLUMNS matrix filled with 0 (available). */
-export function createSeatMatrix(rows: number = ROWS, columns: number = COLUMNS): number[][] {
+export function createSeatMatrix(): number[][] {
   const matrix: number[][] = [];
-  for (let r = 0; r < rows; r++) {
+  for (let r = 0; r < ROWS; r++) {
     const row: number[] = [];
-    for (let c = 0; c < columns; c++) {
+    for (let c = 0; c < COLUMNS; c++) {
       row.push(AVAILABLE);
     }
     matrix.push(row);

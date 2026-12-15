@@ -4,6 +4,8 @@ import {
   reserveSeat,
   countSeats,
   findAdjacentSeats,
+  ROWS,
+  COLUMNS,
 } from "./seats";
 
 /** Prints occupied/available totals. */
@@ -42,14 +44,16 @@ console.log(reserveSeat(partialRoom, 1, 2));
 console.log(reserveSeat(partialRoom, 1, 1)); // already occupied
 console.log(reserveSeat(partialRoom, 9, 1)); // row out of range
 console.log(reserveSeat(partialRoom, 3, 0)); // column out of range
+console.log(reserveSeat(partialRoom, 1.5, 2)); // not an integer
 printSeatMatrix(partialRoom);
 reportCounts(partialRoom);
 reportAdjacent(partialRoom);
 
 // Scenario 3: almost full, only isolated free seats (no pair side by side)
 const almostFullRoom = createSeatMatrix();
-for (let r = 1; r <= 8; r++) {
-  for (let c = 1; c <= 10; c++) {
+for (let r = 1; r <= ROWS; r++) {
+  for (let c = 1; c <= COLUMNS; c++) {
+    // Free seats only in even columns, so no two free seats are side by side.
     const keepFree = (r + c) % 4 === 0 && c % 2 === 0;
     if (!keepFree) {
       reserveSeat(almostFullRoom, r, c);
@@ -60,8 +64,8 @@ showScenario("Scenario 3: almost full, isolated free seats", almostFullRoom);
 
 // Scenario 4: full room
 const fullRoom = createSeatMatrix();
-for (let r = 1; r <= 8; r++) {
-  for (let c = 1; c <= 10; c++) {
+for (let r = 1; r <= ROWS; r++) {
+  for (let c = 1; c <= COLUMNS; c++) {
     reserveSeat(fullRoom, r, c);
   }
 }
